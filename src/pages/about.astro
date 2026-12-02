@@ -2,79 +2,254 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="FAQs | McGill Math Seminar">
-	<div class="container page-spacing">
-		<header class="page-header">
-			<h1 class="page-title">Frequently Asked Questions</h1>
-			<p class="page-subtitle">Everything you need to know before showing up to Burnside Hall.</p>
+<Layout title="About | McGill Math Seminar">
+	<div class="about-page">
+
+		<!-- ============ TITLE ============ -->
+		<header class="about-header">
+			<h1 class="about-title">What is the <span class="whimsical-text">Math Circle?</span></h1>
+			<p class="about-intro">
+				The focus of seminar is to develop curiosity about several types of math and learn how to explore them from new perspectives.
+			</p>
 		</header>
 
-		<div class="faq-stack">
-			<div class="faq-card">
-				<h3>Do I need to be a Math Major to attend?</h3>
-				<p><strong>Answer:</strong> Absolutely not. The seminar is engineered for anyone interested in logical structures. If you can appreciate patterns, you will follow the discussions perfectly.</p>
+		<!-- ============ WHAT TO EXPECT: one bubble per list item ============ -->
+		<section class="about-section">
+			<h2 class="about-heading">Each seminar will contain…</h2>
+
+			<div class="bubble-grid">
+				<div class="bubble aqua">
+					<span class="bubble-icon">🍵</span>
+					<h3>Drinks & Snacks!</h3>
+					<p>Tea, coffee, cookies/biscuits/something…</p>
+				</div>
+
+				<div class="bubble lemon">
+					<span class="bubble-icon">📚</span>
+					<h3>Topics</h3>
+					<p>One (or two) topics of discussion - that are niche math/physics/computer science/etc. related</p>
+				</div>
+
+				<div class="bubble lavender">
+					<span class="bubble-icon">🎤</span>
+					<h3>Speakers</h3>
+					<p>A speaker (or two) who will lead these discussions with activities/PPTs/straight up chitter-chatter</p>
+				</div>
 			</div>
 
-			<div class="faq-card">
-				<h3>What does "Absolute Confusion" imply?</h3>
-				<p><strong>Answer:</strong> We choose topics that push past simple calculus equations. Getting completely lost during a speaker's talk is a feature of the experience, not a flaw. We break down problems together afterwards.</p>
-			</div>
+			<p class="shout">CURIOSITY! DISCOVERY! ACTIVE PARTICIPATION! CONFUSION! and….. MATH!!!!</p>
+		</section>
 
-			<div class="faq-card">
-				<h3>Can I pitch a talk topic myself?</h3>
-				<p><strong>Answer:</strong> Yes, please! We love student speakers. Simply chat with Emily at the end of any session or pull us aside to pitch a sketch proposal.</p>
+		<!-- ============ THE ESSENTIALS ============ -->
+		<section class="about-section">
+			<div class="essentials">
+				<h2 class="essentials-title">✿ The Essentials ✿</h2>
+				<ul>
+					<li><strong>When:</strong> Every other Friday (eventually)</li>
+					<li><strong>Hours:</strong> 10:00 AM – 11:00 AM</li>
+					<li><strong>Who:</strong> Open to ALL McGill students/faculty</li>
+					<li><strong>Sign Up:</strong> Just show up!</li>
+				</ul>
 			</div>
+		</section>
 
-			<div class="faq-card">
-				<h3>Is there an entry fee or sign-up?</h3>
-				<p><strong>Answer:</strong> No. Registration is entirely drop-in. Just follow the smells of hot tea and cookies to room GIC 512.</p>
+		<!-- ============ MEET THE ORGANIZERS (placeholders: edit or delete) ============ -->
+		<section class="about-section">
+			<h2 class="about-heading">Meet the Organizers</h2>
+
+			<div class="people-grid">
+				<div class="person">
+					<div class="avatar">?</div>
+					<h3>Emily Forbrigger</h3>
+					<p>Placeholder bio</p>
+				</div>
+
+				<div class="person">
+					<div class="avatar">?</div>
+					<h3>YOU!</h3>
+					<p>Everyone takes part in organizing and running the seminar!</p>
+				</div>
 			</div>
-		</div>
+		</section>
+
 	</div>
 </Layout>
 
 <style>
-	.container {
-		max-width: 800px;
-		margin: 0 auto;
-		padding: 0 2rem;
+	.about-page {
+		padding: 1.5rem 2rem 2.5rem 2rem;
 	}
-	.page-spacing {
-		padding: 5rem 0;
-	}
-	.page-header {
+
+	/* ---------- Header ---------- */
+	.about-header {
 		text-align: center;
-		margin-bottom: 4rem;
+		margin-bottom: 3rem;
 	}
-	.page-title {
-		font-family: var(--font-serif);
-		font-size: 3rem;
+
+	.about-title {
+		font-size: 2.8rem;
 		margin-bottom: 1rem;
+		text-shadow: 3px 3px 0 var(--accent-pink);
 	}
-	.page-subtitle {
+
+	.about-intro {
+		font-size: 1.25rem;
+		max-width: 650px;
+		margin: 0 auto;
+		line-height: 1.7;
+		font-weight: 500;
+	}
+
+	/* ---------- Sections ---------- */
+	.about-section {
+		margin-bottom: 3.5rem;
+	}
+
+	.about-heading {
+		font-size: 1.9rem;
+		color: var(--mcgill-red);
+		text-align: center;
+		margin-bottom: 1.8rem;
+	}
+
+	.about-heading::before,
+	.about-heading::after {
+		content: " ✦ ";
+		color: var(--border-ink);
 		font-size: 1.2rem;
-		color: var(--text-muted);
 	}
-	.faq-stack {
+
+	/* ---------- Expect bubbles ---------- */
+	.bubble-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 1.5rem;
+	}
+
+	.bubble {
+		border: 3px solid var(--border-ink);
+		border-radius: 28px;
+		padding: 1.5rem;
+		text-align: center;
+		box-shadow: var(--bubble-shadow);
+		transition: transform 0.2s ease;
+	}
+
+	.bubble:nth-child(odd) { transform: rotate(-1deg); }
+	.bubble:nth-child(even) { transform: rotate(1deg); }
+	.bubble:hover { transform: rotate(0deg) translateY(-4px); }
+
+	.bubble.pink { background: var(--accent-pink); }
+	.bubble.aqua { background: var(--aqua); }
+	.bubble.lemon { background: var(--lemon); }
+	.bubble.lavender { background: var(--lavender); }
+
+	.bubble-icon {
+		display: block;
+		font-size: 2.2rem;
+		margin-bottom: 0.4rem;
+	}
+
+	.bubble h3 {
+		font-size: 1.3rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.bubble p {
+		line-height: 1.5;
+		font-size: 0.98rem;
+	}
+
+	.shout {
+		margin-top: 2.5rem;
+		text-align: center;
+		font-family: var(--font-serif);
+		font-size: 1.5rem;
+		font-weight: 700;
+		color: var(--mcgill-red);
+		line-height: 1.4;
+	}
+
+	/* ---------- Essentials note ---------- */
+	.essentials {
+		max-width: 520px;
+		margin: 0 auto;
+		background: var(--lemon);
+		border: 3px dashed var(--border-ink);
+		border-radius: 28px;
+		padding: 2rem;
+		transform: rotate(-1deg);
+		box-shadow: var(--bubble-shadow);
+	}
+
+	.essentials-title {
+		font-size: 1.6rem;
+		color: var(--mcgill-red);
+		text-align: center;
+		margin-bottom: 1.2rem;
+	}
+
+	.essentials ul {
+		list-style: none;
 		display: flex;
 		flex-direction: column;
-		gap: 2rem;
+		gap: 0.9rem;
+		font-size: 1.05rem;
 	}
-	.faq-card {
-		background-color: var(--bg-pure);
-		border: 2px solid var(--border-ink);
-		border-radius: 6px;
-		padding: 2rem;
-		box-shadow: 4px 4px 0px var(--border-ink);
+
+	/* ---------- Organizers ---------- */
+	.people-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 1.5rem;
 	}
-	.faq-card h3 {
+
+	.person {
+		text-align: center;
+		background: #fff;
+		border: 3px solid var(--border-ink);
+		border-radius: 28px;
+		padding: 1.5rem 1rem;
+		box-shadow: var(--bubble-shadow);
+	}
+
+	.avatar {
+		width: 90px;
+		height: 90px;
+		margin: 0 auto 1rem auto;
+		border-radius: 50%;
+		border: 3px solid var(--border-ink);
+		background: linear-gradient(135deg, var(--accent-pink), var(--lavender), var(--aqua));
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		font-family: var(--font-serif);
-		font-size: 1.35rem;
-		margin-bottom: 0.8rem;
+		font-size: 2.2rem;
+		font-weight: 700;
 		color: var(--mcgill-red);
 	}
-	.faq-card p {
-		line-height: 1.6;
-		font-size: 1rem;
+
+	.person h3 {
+		font-size: 1.2rem;
+		margin-bottom: 0.4rem;
+	}
+
+	.person p {
+		color: var(--text-muted);
+		font-size: 0.95rem;
+	}
+
+	/* ---------- Mobile ---------- */
+	@media (max-width: 600px) {
+		.about-page { padding: 1rem 1.2rem 2rem 1.2rem; }
+		.about-title { font-size: 2.1rem; }
+		.shout { font-size: 1.25rem; }
+		.essentials { transform: none; padding: 1.5rem; }
+		.bubble:nth-child(odd),
+		.bubble:nth-child(even) { transform: none; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.bubble:hover { transform: none; }
 	}
 </style>
